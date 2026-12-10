@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>2차 재도전 - 멈춰있는 현실 모녀 32종 (다크모드 가독성 테스트)</title>
+<style>
+  body { font-family: 'Malgun Gothic', sans-serif; background: #141414; color: #f3f4f6; margin: 0; padding: 24px; display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+  body.light { background: #f0f2f5; color: #111; }
+  .phone { width: 380px; background: #1e1e1e; border-radius: 28px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); overflow: hidden; display: flex; flex-direction: column; height: 760px; border: 6px solid #333; position: sticky; top: 24px; }
+  body.light .phone { background: #b2c7d9; border-color: #222; }
+  .header { background: #2c2c2c; color: #fff; padding: 14px 18px; font-weight: bold; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  body.light .header { background: rgba(255,255,255,0.9); color: #111; }
+  .chat-area { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .msg { display: flex; flex-direction: column; align-items: flex-start; }
+  .msg.me { align-items: flex-end; }
+  .sender { font-size: 12px; color: #bbb; margin-bottom: 4px; font-weight: 600; }
+  body.light .sender { color: #333; }
+  .emoticon-img { width: 150px; height: 150px; object-fit: contain; }
+  .tray { background: #252525; padding: 10px; border-top: 1px solid #3d3d3d; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-height: 220px; overflow-y: auto; }
+  body.light .tray { background: #fff; border-color: #ddd; }
+  .tray img { width: 72px; height: 72px; object-fit: contain; border-radius: 8px; cursor: pointer; }
+  .tray img:hover { transform: scale(1.08); }
+  .gallery { max-width: 780px; background: #222; border-radius: 20px; padding: 24px; }
+  body.light .gallery { background: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .card { border: 1px solid #333; border-radius: 14px; padding: 10px; text-align: center; background: #1a1a1a; }
+  body.light .card { background: #b2c7d9; border-color: #cbd5e1; }
+  .card img { width: 148px; height: 148px; object-fit: contain; }
+  .card h4 { margin: 6px 0 2px; font-size: 12px; color: #e5e7eb; }
+  body.light .card h4 { color: #111; }
+  .btn { cursor: pointer; background: #fee500; color: #111; border: none; padding: 6px 12px; border-radius: 8px; font-weight: bold; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="header">
+      <span>👩‍👧 현실 모녀 32종 (다크모드 체크)</span>
+      <button class="btn" onclick="document.body.classList.toggle('light')">라이트/다크 전환</button>
+    </div>
+    <div class="chat-area" id="chat">
+      <div class="msg"><span class="sender">딸</span><img class="emoticon-img" src="00_스튜디오제출용_360x360_PNG_32종/r2_19_딸_안녕_인사.png"></div>
+      <div class="msg me"><span class="sender">엄마</span><img class="emoticon-img" src="00_스튜디오제출용_360x360_PNG_32종/r2_26_엄마_밥먹어_츤데레.png"></div>
+      <div class="msg"><span class="sender">딸</span><img class="emoticon-img" src="00_스튜디오제출용_360x360_PNG_32종/r2_01_딸_폰보며_ㅋ썩소.png"></div>
+    </div>
+    <div class="tray">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_01_딸_폰보며_ㅋ썩소.png" onclick="sendEmo(this.src, '딸')" title="01. 딸 ㅋ 썩소">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_02_딸_뿌앵_폭포수오열.png" onclick="sendEmo(this.src, '딸')" title="02. 딸 뿌앵 폭포수 오열">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_03_딸_물음표_멍때림.png" onclick="sendEmo(this.src, '딸')" title="03. 딸 ? 영혼 없는 멍때림">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_04_딸_신남_어깨춤.png" onclick="sendEmo(this.src, '딸')" title="04. 딸 신남 어깨춤">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_05_딸_충성_거수경례.png" onclick="sendEmo(this.src, '딸')" title="05. 딸 충성!! 거수경례">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_06_딸_선글라스_안들려.png" onclick="sendEmo(this.src, '딸')" title="06. 딸 응~ 안 들려~">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_07_딸_피곤_영혼탈출.png" onclick="sendEmo(this.src, '딸')" title="07. 딸 피곤.. 영혼 탈출">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_08_딸_예의바른척_천사미소.png" onclick="sendEmo(this.src, '딸')" title="08. 딸 예의 바른 척 천사 미소">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_09_딸_약올림_메롱브이.png" onclick="sendEmo(this.src, '딸')" title="09. 딸 메롱 약 올림">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_10_엄마_불꽃극대노.png" onclick="sendEmo(this.src, '엄마')" title="10. 엄마 불꽃 극대노">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_11_엄마_소파티비_휴식.png" onclick="sendEmo(this.src, '엄마')" title="11. 엄마 소파 누워 티비 휴식">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_12_엄마_다정_하트뿜뿜.png" onclick="sendEmo(this.src, '엄마')" title="12. 엄마 다정 하트 뿜뿜">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_13_엄마_화참기_주먹불끈.png" onclick="sendEmo(this.src, '엄마')" title="13. 엄마 주먹 불끈 화 참기">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_14_엄마_따봉_최고칭찬.png" onclick="sendEmo(this.src, '엄마')" title="14. 엄마 따봉 최고 칭찬">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_15_엄마_실망_낙엽.png" onclick="sendEmo(this.src, '엄마')" title="15. 엄마 실망 낙엽">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_16_엄마_축하해_박수폭죽.png" onclick="sendEmo(this.src, '엄마')" title="16. 엄마 축하해 박수+폭죽">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_17_엄마_와_감탄놀람.png" onclick="sendEmo(this.src, '엄마')" title="17. 엄마 와.. 감탄 놀람">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_18_엄마_절레절레_정색.png" onclick="sendEmo(this.src, '엄마')" title="18. 엄마 절레절레.. 리얼 정색">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_19_딸_안녕_인사.png" onclick="sendEmo(this.src, '딸')" title="19. 딸 안녕~">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_20_엄마_감사_꾸벅.png" onclick="sendEmo(this.src, '엄마')" title="20. 엄마 감사~!">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_21_딸_죄송_눈치보기.png" onclick="sendEmo(this.src, '딸')" title="21. 딸 죄송..">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_22_엄마_오케이_윙크.png" onclick="sendEmo(this.src, '엄마')" title="22. 엄마 오케이!">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_23_딸_잘자_꿀잠.png" onclick="sendEmo(this.src, '딸')" title="23. 딸 잘 자..">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_24_엄마_화이팅_응원.png" onclick="sendEmo(this.src, '엄마')" title="24. 엄마 화이팅!">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_25_딸_배고파_침질질.png" onclick="sendEmo(this.src, '딸')" title="25. 딸 배고파..">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_26_엄마_밥먹어_츤데레.png" onclick="sendEmo(this.src, '엄마')" title="26. 엄마 밥 먹어!">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_27_딸_제발_부탁해.png" onclick="sendEmo(this.src, '딸')" title="27. 딸 제발~">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_28_엄마_어디야_레이저.png" onclick="sendEmo(this.src, '엄마')" title="28. 엄마 어디야?!">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_29_딸_헐_대충격.png" onclick="sendEmo(this.src, '딸')" title="29. 딸 헐..">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_30_엄마_ㅋㅋㅋ_폭소.png" onclick="sendEmo(this.src, '엄마')" title="30. 엄마 ㅋㅋㅋ">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_31_모녀_최고_하이파이브.png" onclick="sendEmo(this.src, '엄마&딸')" title="31. 엄마&딸 최고!! 하이파이브">
+      <img src="00_스튜디오제출용_360x360_PNG_32종/r2_32_모녀_흥_삐짐투샷.png" onclick="sendEmo(this.src, '엄마&딸')" title="32. 엄마&딸 흥! 삐짐 투샷">
+    </div>
+  </div>
+
+  <div class="gallery">
+    <h2 style="margin-top:0;">✨ 2차 재도전: 멈춰있는 현실 모녀 32종 (흰색 테두리 적용)</h2>
+    <p style="font-size:13px; opacity:0.8;">기본 화면이 <strong>카카오톡 다크모드(#1E1E1E)</strong>입니다. 상단 버튼으로 라이트모드(하늘색)도 바로 확인해 보세요!</p>
+    <div class="grid">
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_01_딸_폰보며_ㅋ썩소.png"><h4>01. [딸] ㅋ 썩소</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_02_딸_뿌앵_폭포수오열.png"><h4>02. [딸] 뿌앵 폭포수 오열</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_03_딸_물음표_멍때림.png"><h4>03. [딸] ? 영혼 없는 멍때림</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_04_딸_신남_어깨춤.png"><h4>04. [딸] 신남 어깨춤</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_05_딸_충성_거수경례.png"><h4>05. [딸] 충성!! 거수경례</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_06_딸_선글라스_안들려.png"><h4>06. [딸] 응~ 안 들려~</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_07_딸_피곤_영혼탈출.png"><h4>07. [딸] 피곤.. 영혼 탈출</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_08_딸_예의바른척_천사미소.png"><h4>08. [딸] 예의 바른 척 천사 미소</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_09_딸_약올림_메롱브이.png"><h4>09. [딸] 메롱 약 올림</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_10_엄마_불꽃극대노.png"><h4>10. [엄마] 불꽃 극대노</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_11_엄마_소파티비_휴식.png"><h4>11. [엄마] 소파 누워 티비 휴식</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_12_엄마_다정_하트뿜뿜.png"><h4>12. [엄마] 다정 하트 뿜뿜</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_13_엄마_화참기_주먹불끈.png"><h4>13. [엄마] 주먹 불끈 화 참기</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_14_엄마_따봉_최고칭찬.png"><h4>14. [엄마] 따봉 최고 칭찬</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_15_엄마_실망_낙엽.png"><h4>15. [엄마] 실망 낙엽</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_16_엄마_축하해_박수폭죽.png"><h4>16. [엄마] 축하해 박수+폭죽</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_17_엄마_와_감탄놀람.png"><h4>17. [엄마] 와.. 감탄 놀람</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_18_엄마_절레절레_정색.png"><h4>18. [엄마] 절레절레.. 리얼 정색</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_19_딸_안녕_인사.png"><h4>19. [딸] 안녕~</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_20_엄마_감사_꾸벅.png"><h4>20. [엄마] 감사~!</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_21_딸_죄송_눈치보기.png"><h4>21. [딸] 죄송..</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_22_엄마_오케이_윙크.png"><h4>22. [엄마] 오케이!</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_23_딸_잘자_꿀잠.png"><h4>23. [딸] 잘 자..</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_24_엄마_화이팅_응원.png"><h4>24. [엄마] 화이팅!</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_25_딸_배고파_침질질.png"><h4>25. [딸] 배고파..</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_26_엄마_밥먹어_츤데레.png"><h4>26. [엄마] 밥 먹어!</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_27_딸_제발_부탁해.png"><h4>27. [딸] 제발~</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_28_엄마_어디야_레이저.png"><h4>28. [엄마] 어디야?!</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_29_딸_헐_대충격.png"><h4>29. [딸] 헐..</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_30_엄마_ㅋㅋㅋ_폭소.png"><h4>30. [엄마] ㅋㅋㅋ</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_31_모녀_최고_하이파이브.png"><h4>31. [엄마&딸] 최고!! 하이파이브</h4></div>
+      <div class="card"><img src="00_스튜디오제출용_360x360_PNG_32종/r2_32_모녀_흥_삐짐투샷.png"><h4>32. [엄마&딸] 흥! 삐짐 투샷</h4></div>
+    </div>
+  </div>
+
+<script>
+function sendEmo(src, who) {
+  const chat = document.getElementById('chat');
+  const d = document.createElement('div');
+  d.className = 'msg me';
+  d.innerHTML = `<span class="sender">${who}</span><img class="emoticon-img" src="${src}">`;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+</body>
+</html>
